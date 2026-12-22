@@ -1,0 +1,8 @@
+node_modules/
+.env*
+*.log
+__pycache__/
+art/*.png
+art/map*.json
+night*.png
+narrow.png

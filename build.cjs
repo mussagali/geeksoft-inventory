@@ -1,0 +1,6 @@
+const fs=require('fs'),L=require('lucide'),r=f=>fs.readFileSync(f,'utf8')
+let icons={}
+for(let k of 'Box ScanLine ClipboardList History FileSpreadsheet TriangleAlert Search MapPin CalendarDays Users ChevronRight Check CheckCircle2 CircleDashed ArrowRightLeft X Menu Monitor Laptop Printer Smartphone Projector HardDrive Mouse Keyboard Router Download Plus RotateCcw QrCode Building2 ArrowLeft Camera Headphones ListFilter CircleHelp ScanQrCode LockKeyhole ChevronDown Archive LayoutDashboard ChartNoAxesColumn Rotate3D Maximize2 Minimize2 Moon Sun'.split(' ')){
+icons[k]=L[k].map(([n,a])=>'<'+n+' '+Object.entries(a).map(([k,v])=>k+'="'+v+'"').join(' ')+'/>').join('')}
+let font=['latin','cyrillic'].map((f,i)=>'@font-face{font-family:M;font-weight:200 800;src:url(data:font/woff2;base64,'+fs.readFileSync('node_modules/@fontsource-variable/manrope/files/manrope-'+f+'-wght-normal.woff2').toString('base64')+');unicode-range:'+(i?'U+0400-052F':'U+0000-03FF,U+2000-206F')+'}').join('')
+fs.writeFileSync('index.html',r('ui.html').replace('FONT',()=>font).replace('LIB',()=>['jsqr/dist/jsQR.js','qrcode-generator/dist/qrcode.js','xlsx/dist/xlsx.full.min.js'].map(f=>'<script>'+r('node_modules/'+f)+'</script>').join('')+'<script>const icons='+JSON.stringify(icons)+';\n'+r('assets.js')+r('app.js')+'</script>'))
